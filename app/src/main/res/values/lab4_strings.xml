@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     实验四：Android Intent —— 字符串
+     ============================================================ -->
+<resources>
+
+    <!-- 实验一：Photo Picker -->
+    <string name="lab4_title_photo_picker">图片选择</string>
+    <string name="lab4_pick_image">选择图片</string>
+    <string name="lab4_repick_image">重新选择</string>
+    <string name="lab4_no_image">暂无图片</string>
+    <string name="lab4_image_desc">已选图片</string>
+    <string name="lab4_toast_pick_cancelled">未选择图片</string>
+    <string name="lab4_toast_no_picker">设备上没有可用的图片选择器</string>
+    <string name="lab4_hint_photo">点击下方按钮打开系统照片选择器</string>
+
+    <!-- 实验二：Intent 工具箱 -->
+    <string name="lab4_title_intent_toolbox">Intent 工具箱</string>
+    <string name="lab4_intent_hint">通过隐式 Intent 调用系统应用</string>
+
+    <string name="lab4_btn_web">打开网页</string>
+    <string name="lab4_btn_dial">打开拨号界面</string>
+    <string name="lab4_btn_sms">编辑短信</string>
+    <string name="lab4_btn_map">打开地图</string>
+    <string name="lab4_btn_mail">编辑邮件</string>
+    <string name="lab4_btn_share">分享文本</string>
+    <string name="lab4_btn_settings">打开系统设置</string>
+
+    <string name="lab4_toast_no_app">设备上没有可以处理该操作的应用</string>
+
+    <!-- 实验二各按钮的示例数据 -->
+    <string name="lab4_web_url">https://developer.android.google.cn/guide/components/intents-common</string>
+    <string name="lab4_dial_number">10086</string>
+    <string name="lab4_sms_number">10086</string>
+    <string name="lab4_sms_body">你好，这是一条通过 Intent 预填的短信。</string>
+    <string name="lab4_map_query">福建师范大学</string>
+    <string name="lab4_mail_to">teacher@example.com</string>
+    <string name="lab4_mail_subject">移动软件开发实验四</string>
+    <string name="lab4_mail_body">老师您好：\n\n这是使用隐式 Intent 预填的邮件正文。\n\n此致</string>
+    <string name="lab4_share_text">我在完成移动软件开发实验四：Android Intent</string>
+    <string name="lab4_share_title">分享文本</string>
+
+</resources>

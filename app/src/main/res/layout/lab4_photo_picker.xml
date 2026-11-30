@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     实验四 · 实验一：Photo Picker 图片选择与预览
+     顶部标题栏 + 中间图片预览区 + 底部选择按钮
+     ============================================================ -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?android:attr/colorBackground"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        android:layout_width="match_parent"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/lab4_teal"
+        app:navigationIcon="@drawable/lab4_ic_back"
+        app:navigationIconTint="@android:color/white"
+        app:title="@string/lab4_title_photo_picker"
+        app:titleTextColor="@android:color/white" />
+
+    <!-- 图片预览区 -->
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginTop="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="8dp"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/iv_preview"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/lab4_bg_image_placeholder"
+            android:clipToOutline="true"
+            android:contentDescription="@string/lab4_image_desc"
+            android:scaleType="centerCrop"
+            android:visibility="gone" />
+
+        <!-- 未选择图片时的占位 -->
+        <LinearLayout
+            android:id="@+id/layout_placeholder"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/lab4_bg_image_placeholder"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <ImageView
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:contentDescription="@string/lab4_no_image"
+                android:src="@drawable/lab4_ic_image"
+                app:tint="@color/lab4_placeholder_text" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="10dp"
+                android:text="@string/lab4_no_image"
+                android:textColor="@color/lab4_placeholder_text"
+                android:textSize="15sp" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                android:text="@string/lab4_hint_photo"
+                android:textColor="@color/lab4_placeholder_text"
+                android:textSize="12sp" />
+        </LinearLayout>
+    </FrameLayout>
+
+    <!-- 选择 / 重新选择 -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btn_pick"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="20dp"
+        android:layout_marginEnd="20dp"
+        android:layout_marginBottom="24dp"
+        android:text="@string/lab4_pick_image"
+        android:textAllCaps="false"
+        android:textColor="@android:color/white"
+        android:textSize="16sp"
+        app:backgroundTint="@color/lab4_teal"
+        app:cornerRadius="10dp" />
+
+</LinearLayout>

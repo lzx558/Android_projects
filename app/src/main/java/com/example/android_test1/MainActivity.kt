@@ -34,6 +34,8 @@ import com.example.android_test1.lab3.AlertDialogActivity
 import com.example.android_test1.lab3.ListViewActivity
 import com.example.android_test1.lab3.MenuTestActivity
 import com.example.android_test1.lab3.RecyclerViewActivity
+import com.example.android_test1.lab4.IntentToolboxActivity
+import com.example.android_test1.lab4.PhotoPickerActivity
 import com.example.android_test1.midterm.NoteEditor
 import com.example.android_test1.midterm.NoteSettings
 import com.example.android_test1.midterm.NotesList
@@ -122,6 +124,23 @@ private val groups = listOf(
                 "05 RecyclerView",
                 "动物列表：Adapter + ViewHolder，点击显示名称，增加记录即时更新",
                 RecyclerViewActivity::class.java
+            ),
+        )
+    ),
+
+    ExperimentGroup(
+        name = "实验四 · Android Intent",
+        summary = "Photo Picker 图片选择 / 隐式 Intent 调用系统应用",
+        items = listOf(
+            Experiment(
+                "01 Photo Picker 图片选择",
+                "拉起系统照片选择器，选完返回并预览，可重新选择",
+                PhotoPickerActivity::class.java
+            ),
+            Experiment(
+                "02 Intent 工具箱",
+                "网页 / 拨号 / 短信 / 地图 / 邮件 / 分享 / 设置 七种隐式 Intent",
+                IntentToolboxActivity::class.java
             ),
         )
     ),

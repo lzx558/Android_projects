@@ -105,6 +105,24 @@
             android:theme="@style/Theme.Android_test1.AppCompat" />
 
         <!-- ==================================================
+             实验四：Android Intent（com.example.android_test1.lab4）
+             ================================================== -->
+
+        <!-- 实验四 · 01 Photo Picker 图片选择与预览 -->
+        <activity
+            android:name=".lab4.PhotoPickerActivity"
+            android:exported="false"
+            android:label="@string/lab4_title_photo_picker"
+            android:theme="@style/Theme.Android_test1.Lab4" />
+
+        <!-- 实验四 · 02 隐式 Intent 工具箱 -->
+        <activity
+            android:name=".lab4.IntentToolboxActivity"
+            android:exported="false"
+            android:label="@string/lab4_title_intent_toolbox"
+            android:theme="@style/Theme.Android_test1.Lab4" />
+
+        <!-- ==================================================
              期中考试：NotePad 记事本应用（com.example.android_test1.midterm）
              ================================================== -->
 

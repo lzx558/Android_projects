@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     实验四：Android Intent —— 主题与按钮样式
+     ============================================================ -->
+<resources>
+
+    <style name="Theme.Android_test1.Lab4" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">@color/lab4_teal</item>
+        <item name="colorPrimaryVariant">@color/lab4_teal_dark</item>
+        <item name="colorSecondary">@color/lab4_teal</item>
+        <item name="android:statusBarColor">@color/lab4_teal_dark</item>
+    </style>
+
+    <!-- Intent 工具箱里的整宽青色按钮 -->
+    <style name="Widget.App.Lab4.Button" parent="Widget.MaterialComponents.Button.UnelevatedButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">52dp</item>
+        <item name="android:layout_marginBottom">12dp</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textColor">@android:color/white</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="backgroundTint">@color/lab4_teal</item>
+        <item name="cornerRadius">10dp</item>
+        <item name="iconTint">@android:color/white</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">12dp</item>
+        <item name="iconSize">20dp</item>
+    </style>
+
+</resources>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- ============================================================
+     实验四：Android Intent —— 颜色
+     界面参考教材：青色标题栏 + 青色按钮
+     ============================================================ -->
+<resources>
+    <color name="lab4_teal">#FF00796B</color>
+    <color name="lab4_teal_dark">#FF004D40</color>
+    <color name="lab4_teal_light">#FF26A69A</color>
+
+    <!-- 图片预览占位区 -->
+    <color name="lab4_placeholder_bg">#FFECEFEF</color>
+    <color name="lab4_placeholder_text">#FF9E9E9E</color>
+
+    <color name="lab4_text_secondary">#FF757575</color>
+</resources>

@@ -6,6 +6,7 @@
 |------|------|--------|
 | 实验二 | Android 界面布局（LinearLayout / TableLayout / ConstraintLayout / Compose） | `com.example.android_test1.lab2` |
 | 实验三 | 事件处理与列表（ListView / AlertDialog / 菜单 / ActionMode / RecyclerView） | `com.example.android_test1.lab3` |
+| 实验四 | Android Intent（Photo Picker 图片选择 / 隐式 Intent 工具箱） | `com.example.android_test1.lab4` |
 | 期中考试 | NotePad 记事本应用（ContentProvider + SQLite，Java） | `com.example.android_test1.midterm` |
 
 ## 技术栈
@@ -37,13 +38,16 @@ Android_test1/
 │   │   │   ├── CalculatorActivity.kt            # 03 约束布局（一）计算器
 │   │   │   ├── SpaceTravelActivity.kt           # 04 约束布局（二）太空旅行
 │   │   │   └── ComposeTaskActivity.kt           # 05 Compose 任务列表
-│   │   └── lab3/                                # ===== 实验三：事件与列表 =====
-│   │       ├── ListViewActivity.kt              # 01 ListView + SimpleAdapter
-│   │       ├── AlertDialogActivity.kt           # 02 自定义 AlertDialog
-│   │       ├── MenuTestActivity.kt              # 03 XML 菜单
-│   │       ├── ActionModeActivity.kt            # 04 ActionMode 上下文菜单
-│   │       ├── RecyclerViewActivity.kt          # 05 RecyclerView
-│   │       └── AnimalAdapter.kt                 #    实验三 · 05 的数据与适配器
+│   │   ├── lab3/                                # ===== 实验三：事件与列表 =====
+│   │   │   ├── ListViewActivity.kt              # 01 ListView + SimpleAdapter
+│   │   │   ├── AlertDialogActivity.kt           # 02 自定义 AlertDialog
+│   │   │   ├── MenuTestActivity.kt              # 03 XML 菜单
+│   │   │   ├── ActionModeActivity.kt            # 04 ActionMode 上下文菜单
+│   │   │   ├── RecyclerViewActivity.kt          # 05 RecyclerView
+│   │   │   └── AnimalAdapter.kt                 #    实验三 · 05 的数据与适配器
+│   │   ├── lab4/                                # ===== 实验四：Android Intent =====
+│   │   │   ├── PhotoPickerActivity.kt           # 01 系统照片选择器 + Activity Result
+│   │   │   └── IntentToolboxActivity.kt         # 02 七种隐式 Intent 调用系统应用
 │   │   └── midterm/                             # ===== 期中考试：NotePad 记事本（Java）=====
 │   │       ├── NotePad.java                     # 数据契约（表名 / URI / 列名）
 │   │       ├── NotePadProvider.java             # ContentProvider + SQLite
@@ -55,14 +59,15 @@ Android_test1/
 │   │       ├── Prefs.java                       #    SharedPreferences 封装
 │   │       └── MidtermActivity.java             #    页面基类（控制深色模式生效时机）
 │   └── res/
-│       ├── layout/    lab2_* / lab3_* / midterm_*   # 布局按模块加前缀
-│       ├── drawable/  lab2_* / lab3_* / midterm_*   # 图片、背景、图标同前缀
-│       ├── menu/      lab3_* / midterm_*            # 菜单资源
-│       ├── values/                                  # colors / strings / themes（共用）
-│       ├── values-night/                            # 期中考试深色模式颜色
-│       └── mipmap-*/                                # 应用图标
+│       ├── layout/    lab2_* / lab3_* / lab4_* / midterm_*   # 布局按模块加前缀
+│       ├── drawable/  lab2_* / lab3_* / lab4_* / midterm_*   # 图片、背景、图标同前缀
+│       ├── menu/      lab3_* / midterm_*                     # 菜单资源
+│       ├── values/                                           # colors / strings / themes
+│       ├── values-night/                                     # 期中考试深色模式颜色
+│       └── mipmap-*/                                         # 应用图标
 ├── gradle/libs.versions.toml
-└── gradle.properties
+├── gradle.properties
+└── docs/screenshots/                             # README 引用的运行截图
 ```
 
 ### 命名约定
@@ -80,7 +85,7 @@ Android_test1/
 | 资源 id | 保持短名（如 `tv_name`），R.id 全局共享 | `<TextView android:id="@+id/tv_name">` |
 
 > 前缀说明：实验按序号用 `labN`（`lab2`、`lab3`…）；期中考试不是实验序号，单独用 `midterm`，
-> 这样以后再加实验四仍然可以用 `lab4` 这个包名和前缀，不会撞车。
+> 现在 `lab4` 已用于实验四，以后再加实验五就用 `lab5`，编号连续不冲突。
 
 ## 实验二：Android 界面布局
 
@@ -151,6 +156,82 @@ Android_test1/
 - Adapter + ViewHolder 标准写法
 - 点击条目 Toast 名称；点「增加一条记录」追加并滚动到末位
 
+## 实验四：Android Intent
+
+两个子实验，都在 `lab4` 包，核心是用 Intent 打通跨应用交互。
+
+### 实验一：Photo Picker 图片选择与预览
+
+- 文件：`lab4/PhotoPickerActivity.kt`、`res/layout/lab4_photo_picker.xml`
+- 点击「选择图片」→ 拉起系统照片选择器 → 选中后回到本页显示图片，按钮变成「重新选择」
+- 关键 API：`ActivityResultContracts.PickVisualMedia` + `PickVisualMediaRequest(ImageOnly)`
+
+用到的知识点：
+
+| 知识点 | 在本实验中的体现 |
+|--------|------------------|
+| 跨应用 Activity 交互 | 选图界面由系统提供，本应用只发起请求、接收结果 |
+| 隐式 Intent 与系统选择器 | `PickVisualMedia` 在 Android 13+ 发起 `MediaStore.ACTION_PICK_IMAGES`，低版本自动回退 `ACTION_OPEN_DOCUMENT` |
+| Activity 返回结果 | Activity Result API 的 `registerForActivityResult`，替代已废弃的 `startActivityForResult` |
+| URI 与媒体访问 | 拿到的是 `content://` URI，用 `setImageURI()` 交给 ContentResolver 读取 |
+| 媒体访问隐私保护 | 不申请 `READ_MEDIA_IMAGES` / `READ_EXTERNAL_STORAGE`，只获得用户选中的那一张的访问权 |
+
+补充：屏幕旋转后通过 `onSaveInstanceState` 保存 URI，预览不会丢失。
+
+### 实验二：Intent 工具箱
+
+- 文件：`lab4/IntentToolboxActivity.kt`、`res/layout/lab4_intent_toolbox.xml`
+- 七个按钮，分别对应一种隐式 Intent：
+
+| 按钮 | Action | Data / Extra | 预期效果 |
+|------|--------|--------------|----------|
+| 打开网页 | `ACTION_VIEW` | `https://…` | 浏览器打开指定网址 |
+| 打开拨号界面 | `ACTION_DIAL` | `tel:10086` | 填入号码，不直接拨出 |
+| 编辑短信 | `ACTION_SENDTO` | `smsto:10086` + `sms_body` | 预填收件人与内容，不发送 |
+| 打开地图 | `ACTION_VIEW` | `geo:0,0?q=福建师范大学` | 地图搜索该地址 |
+| 编辑邮件 | `ACTION_SENDTO` | `mailto:…?subject=&body=` | 预填收件人、主题、正文 |
+| 分享文本 | `ACTION_SEND` | `text/plain` + `EXTRA_TEXT` | 系统分享面板 |
+| 打开系统设置 | `ACTION_SETTINGS` | 无 | 进入设备设置 |
+
+几个容易踩坑的点：
+
+- **拨号用 `ACTION_DIAL` 而不是 `ACTION_CALL`**：前者只打开界面并填好号码，不需要 `CALL_PHONE` 权限；后者会直接拨出去
+- **短信不能用 `ACTION_SEND`**：要用 `ACTION_SENDTO` + `smsto:` 协议，正文放在 `sms_body` 里
+- **邮件的主题与正文要放进 `mailto:` 的 query 参数**：用 `EXTRA_SUBJECT` / `EXTRA_TEXT` 很多邮件客户端读不到
+- **目标应用可能不存在**（模拟器常缺地图、邮件客户端）：统一 `try-catch ActivityNotFoundException`，弹提示而不是崩溃
+
+### 界面截图
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/lab4-photo-picker.png" width="230"><br><sub>图 1　主页面：暂无图片</sub></td>
+    <td align="center"><img src="docs/screenshots/lab4-system-picker.png" width="230"><br><sub>图 2　系统照片选择器</sub></td>
+    <td align="center"><img src="docs/screenshots/lab4-photo-selected.png" width="230"><br><sub>图 3　返回并显示图片</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/lab4-intent-toolbox.png" width="230"><br><sub>图 4　Intent 工具箱</sub></td>
+    <td align="center"><img src="docs/screenshots/lab4-dial-filled.png" width="230"><br><sub>图 5　拨号：号码已预填、未拨出</sub></td>
+    <td align="center"><img src="docs/screenshots/lab4-share-chooser.png" width="230"><br><sub>图 6　分享：系统分享面板</sub></td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center"><img src="docs/screenshots/lab4-no-app-toast.png" width="230"><br><sub>图 7　目标应用缺失时给出提示，而不是崩溃</sub></td>
+  </tr>
+</table>
+
+### 建议的验证步骤
+
+1. 首页 → 实验四 → 01 Photo Picker，点「选择图片」，系统照片选择器弹出
+2. 选一张图，返回后预览区显示该图片，按钮变成「重新选择」
+3. 再点「重新选择」换一张，确认预览更新
+4. 返回后进入 02 Intent 工具箱，逐个点按钮验证：
+   - 打开网页 → 浏览器
+   - 打开拨号界面 → 拨号盘已填好 10086
+   - 编辑短信 → 短信应用已填好收件人和内容
+   - 打开地图 → 地图应用搜索「福建师范大学」
+   - 编辑邮件 → 邮件应用已填好收件人 / 主题 / 正文
+   - 分享文本 → 系统分享面板
+   - 打开系统设置 → 设置页
+
 ## 期中考试：NotePad 记事本应用
 
 基于 Android 官方 [NotePad](https://github.com/fjnu-cse/NotePad) 示例扩展，沿用它的
@@ -159,6 +240,38 @@ Android_test1/
 > **移植说明**：原示例使用的 `ListActivity` 和 `managedQuery()` 在 Android 11（API 30）
 > 已被移除，照抄无法编译。这里改用 `AppCompatActivity` + `ContentResolver.query()`，
 > 其余设计（数据契约、UriMatcher、CursorAdapter、三个 Activity 的分工）保持原样。
+
+### 考核点对照
+
+| 评分项 | 分值 | 实现内容 | 主要文件 | 截图 |
+|--------|------|----------|----------|------|
+| 基本功能 1 | 5 | 列表条目显示「修改于 yyyy-MM-dd HH:mm」时间戳，未修改过回退显示创建时间 | `midterm/NotesCursorAdapter.java`、`midterm/NotePadProvider.java` | 图 1 |
+| 基本功能 2 | 5 | 顶部搜索框实时按标题或内容过滤（`title LIKE ? OR note LIKE ?`） | `midterm/NotesList.java` | 图 2 |
+| 扩展功能 1 | 4 | 笔记分类：编辑页下拉选择，列表按分类筛选并显示分类标签 | `midterm/NoteEditor.java`、`midterm/NotesList.java` | 图 1、图 3 |
+| 扩展功能 2 | 4 | 偏好设置：排序方式 / 正文字号 / 深色模式 / 默认分类，SharedPreferences 持久化 | `midterm/NoteSettings.java`、`midterm/Prefs.java` | 图 5、图 6 |
+| 扩展功能 3 | 4 | 导出笔记：生成 txt 并通过 FileProvider + 系统分享面板导出 | `midterm/NoteEditor.java` | 图 7 |
+| 扩展功能 4 | 4 | 置顶收藏：长按或编辑页菜单切换，置顶笔记固定排在最前并显示图钉 | `midterm/NotesList.java`、`midterm/Prefs.java` | 图 4 |
+| README | 2 | 项目结构、技术实现、基本 / 扩展功能说明与运行截图 | 本文件 | 全部 |
+
+> 扩展功能共实现 4 项，按评分规则「每个 4 分、2 个以上最高 8 分」计满 8 分。
+
+### 界面截图
+
+<table>
+  <tr>
+    <td align="center"><img src="docs/screenshots/01-list-timestamp-category.png" width="230"><br><sub>图 1　列表：时间戳 + 分类标签</sub></td>
+    <td align="center"><img src="docs/screenshots/02-search.png" width="230"><br><sub>图 2　按内容搜索（关键词 milk）</sub></td>
+    <td align="center"><img src="docs/screenshots/03-category-filter.png" width="230"><br><sub>图 3　按分类筛选（生活）</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/04-pin.png" width="230"><br><sub>图 4　置顶排序（图钉标记）</sub></td>
+    <td align="center"><img src="docs/screenshots/05-settings.png" width="230"><br><sub>图 5　偏好设置</sub></td>
+    <td align="center"><img src="docs/screenshots/06-dark-mode.png" width="230"><br><sub>图 6　深色模式</sub></td>
+  </tr>
+  <tr>
+    <td colspan="3" align="center"><img src="docs/screenshots/07-export.png" width="230"><br><sub>图 7　导出笔记：生成 txt 并调起系统分享面板</sub></td>
+  </tr>
+</table>
 
 ### 基本要求 1：笔记条目显示时间戳
 
@@ -232,11 +345,11 @@ Android_test1/
 
 ## 新增一个实验的步骤
 
-以实验四为例：
+以实验五为例：
 
-1. 建包 `app/src/main/java/com/example/android_test1/lab4/`，写 `XxxActivity.kt`（包声明为 `com.example.android_test1.lab4`，记得 `import com.example.android_test1.R`）
-2. 资源统一加前缀：`res/layout/lab4_xxx.xml`、`res/drawable/lab4_xxx`、颜色 `lab4_xxx`
-3. 在 `AndroidManifest.xml` 的「实验四」注释区块下登记 Activity（`android:name=".lab4.XxxActivity"`）
+1. 建包 `app/src/main/java/com/example/android_test1/lab5/`，写 `XxxActivity.kt`（包声明为 `com.example.android_test1.lab5`，记得 `import com.example.android_test1.R`）
+2. 资源统一加前缀：`res/layout/lab5_xxx.xml`、`res/drawable/lab5_xxx`、颜色 `lab5_xxx`
+3. 在 `AndroidManifest.xml` 的「实验五」注释区块下登记 Activity（`android:name=".lab5.XxxActivity"`）
 4. 在 `MainActivity.kt` 的 `groups` 列表末尾追加一个 `ExperimentGroup`
 
 ## 运行方式
